@@ -1,0 +1,405 @@
+/**
+ * Header and Footer area styles for Flux
+ *
+ * @copyright 2026 IxEdge Forge
+ * @license Apache-2.0
+ */
+
+/* Premium Header styling */
+#ixa-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: #12192B;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+/* Brand styling: Logo + Company name */
+.ixa-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ixa-brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none !important;
+    gap: 10px;
+    transition: transform 0.2s ease;
+}
+
+.ixa-brand-link:hover {
+    transform: translateY(-0.5px);
+}
+
+.ixa-logo {
+    height: 32px;
+    width: 32px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ixa-brand-link:hover .ixa-logo {
+    border-color: #00f0ff;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.35);
+}
+
+.ixa-company-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+}
+
+.ixa-brand-separator {
+    color: rgba(255, 255, 255, 0.15);
+    margin: 0 6px;
+    font-weight: 300;
+    font-size: 18px;
+    user-select: none;
+    align-self: center;
+}
+
+/* Product badge styling */
+.ixa-product-badge {
+    text-decoration: none !important;
+    padding: 4px 14px;
+    border-radius: 20px; /* pill style */
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.15) 0%, rgba(0, 119, 255, 0.15) 100%);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+}
+
+.ixa-product-badge:hover {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.25) 0%, rgba(0, 119, 255, 0.25) 100%);
+    border-color: rgba(0, 240, 255, 0.6);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+.ixa-product-badge-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: "Inter", sans-serif;
+}
+
+/* Center Search Container styling */
+.ixa-header-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ixa-search-container {
+    position: relative;
+    width: 320px;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ixa-search-container:focus-within {
+    width: 440px;
+}
+
+.ixa-search-container .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 18px;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.ixa-search-container:focus-within .search-icon {
+    color: #00f0ff;
+}
+
+.ixa-search-container input#search {
+    width: 100% !important;
+    height: 36px !important;
+    padding: 6px 12px 6px 38px !important;
+    background-color: #0b1020 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px !important;
+    color: #f1f5f9 !important;
+    font-size: 13px !important;
+    font-family: "Inter", sans-serif !important;
+    transition: all 0.3s ease !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.ixa-search-container input#search:focus {
+    border-color: #00f0ff !important;
+    box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.15) !important;
+    background-color: #0b1020 !important;
+    outline: none !important;
+}
+
+.ixa-search-container input#search::placeholder {
+    color: #475569;
+}
+
+/* Header Right Buttons */
+.ixa-header-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ixa-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #94a3b8;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: "Inter", sans-serif;
+}
+
+.ixa-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(0, 240, 255, 0.3);
+    color: #ffffff;
+}
+
+.ixa-nav-btn:active {
+    transform: translateY(0.5px);
+}
+
+.ixa-nav-btn i {
+    font-size: 16px;
+}
+
+/* Premium Footer styling */
+#ixa-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 40px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    background: #12192B;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12px;
+    color: #64748b;
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.ixa-footer-left span, .ixa-footer-right span {
+    font-family: "Inter", sans-serif;
+}
+
+/* Social links styling in footer */
+.ixa-footer-center {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ixa-social-link {
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.ixa-social-link:hover {
+    color: #00f0ff;
+    transform: scale(1.15) translateY(-1px);
+}
+
+.ixa-social-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Onboarding Landing Experience Styling */
+#flux-landing-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #0B1020;
+    z-index: 9999; /* Higher than header / modals */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    font-family: "Inter", sans-serif;
+}
+
+#flux-landing-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.flux-landing-card {
+    background: #12192B;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 240, 255, 0.05);
+}
+
+.flux-landing-logo-container {
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.flux-landing-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 16px;
+    border: 2px solid rgba(0, 240, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+    animation: pulse-glow 2.5s infinite ease-in-out;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        border-color: rgba(0, 240, 255, 0.3);
+    }
+    50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 35px rgba(0, 240, 255, 0.4);
+        border-color: rgba(0, 240, 255, 0.6);
+    }
+}
+
+.flux-landing-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    background: linear-gradient(90deg, #ffffff 0%, #00f0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.flux-landing-tagline {
+    font-size: 14px;
+    color: #94a3b8;
+    margin: 0 0 28px 0;
+    font-weight: 400;
+}
+
+.flux-landing-features {
+    text-align: left;
+    margin: 0 auto 32px auto;
+    max-width: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.flux-landing-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e2e8f0;
+    font-size: 13px;
+}
+
+.flux-landing-feature i {
+    color: #00f0ff;
+    font-size: 18px;
+}
+
+.flux-landing-btn {
+    background: linear-gradient(90deg, #0052cc 0%, #0077ff 100%);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(0, 82, 204, 0.3);
+}
+
+.flux-landing-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 240, 255, 0.3);
+    border-color: #00f0ff;
+    background: linear-gradient(90deg, #0066ff 0%, #00f0ff 100%);
+}
+
+.flux-landing-btn:active {
+    transform: translateY(0);
+}
+
+/* Typewriter overlay styling */
+.flux-placeholder {
+    position: absolute;
+    top: 50px;
+    left: 20px;
+    right: 20px;
+    font-family: "JetBrains Mono", monospace !important;
+    font-size: 13px !important;
+    color: #475569 !important;
+    pointer-events: none !important;
+    z-index: 10;
+    line-height: 1.6 !important;
+    white-space: pre-wrap !important;
+    user-select: none !important;
+}
+
+.flux-placeholder-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background-color: #00f0ff;
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: flux-cursor-blink 0.8s infinite;
+}
+
+@keyframes flux-cursor-blink {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}

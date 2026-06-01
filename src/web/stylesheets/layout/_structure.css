@@ -1,0 +1,113 @@
+/**
+ * Page structure and card layout styles for Flux
+ *
+ * @copyright 2026 IxEdge Forge
+ * @license Apache-2.0
+ */
+
+body {
+    overflow: hidden;
+    background-color: #0B1020;
+}
+
+#content-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0B1020;
+}
+
+#workspace-wrapper {
+    position: absolute;
+    top: 60px;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 12px;
+    background-color: #0B1020;
+    box-sizing: border-box;
+}
+
+/* Card Styling for Split panels */
+div#operations,
+div#recipe,
+div#input,
+div#output {
+    background-color: #12192B !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25) !important;
+    box-sizing: border-box !important;
+    overflow: hidden; /* Prevent content bleeding out of rounded corners */
+}
+
+/* Make IO container transparent as it holds the vertical input/output splitter */
+#IO {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+.split {
+    box-sizing: border-box;
+    position: relative;
+}
+
+#operations.split {
+    overflow: auto;
+}
+
+.split.split-horizontal, .gutter.gutter-horizontal {
+    height: 100%;
+    float: left;
+}
+
+/* Premium Gutter Gaps */
+.gutter {
+    background-color: #0B1020 !important;
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transition: background-color 0.2s ease;
+}
+
+.gutter:hover {
+    background-color: rgba(0, 240, 255, 0.05) !important; /* Subtle glow on hover */
+}
+
+.gutter.gutter-horizontal {
+    background-image: none !important;
+    cursor: col-resize !important;
+}
+
+.gutter.gutter-vertical {
+    background-image: none !important;
+    cursor: row-resize !important;
+}
+
+/* Title styles within cards */
+.split .title {
+    background-color: #1b233a !important;
+    color: #f8fafc !important;
+    font-family: "Inter", sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    height: 38px;
+    line-height: 38px;
+    padding: 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+/* Remove default lists styling for card lists */
+#rec-list, #search-results {
+    box-sizing: border-box;
+}

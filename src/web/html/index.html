@@ -1,0 +1,1074 @@
+<!-- htmlmin:ignore --><!--
+    CyberChef - The Cyber Swiss Army Knife
+
+    @copyright Crown Copyright 2016-<%= htmlWebpackPlugin.options.compileYear %>
+    @license Apache-2.0
+
+      Copyright 2016-<%= htmlWebpackPlugin.options.compileYear %> Crown Copyright
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<!-- htmlmin:ignore -->
+<!DOCTYPE html>
+<html lang="en" class="dark">
+    <head>
+        <meta charset="UTF-8">
+        <title>Flux — Data Transformation Workbench</title>
+
+        <meta name="copyright" content="IxEdge Forge 2026" />
+        <meta name="description" content="Flux - Premium data transformation workbench. Run ciphers, encodings, decodings, compression, and analysis client-side safely." />
+        <meta name="keywords" content="base64, hex, decode, encode, encrypt, decrypt, compress, decompress, regex, regular expressions, hash, crypt, hexadecimal, user agent, url, certificate, x.509, parser, JSON, gzip,  md5, sha1, aes, des, blowfish, xor" />
+
+        <link rel="icon" type="image/ico" href="<%- require('../static/images/favicon.ico') %>" />
+
+        <script type="application/javascript">
+            "use strict";
+
+            // Load theme before the preloader is shown
+            try {
+                document.querySelector(":root").className = (JSON.parse(localStorage.getItem("options")) || {}).theme;
+            } catch (err) {
+                // LocalStorage access is denied by security settings
+            }
+
+            // Define loading messages
+            var loadingMsgs = [
+                "Proving P = NP...",
+                "Computing 6 x 9...",
+                "Mining bitcoin...",
+                "Dividing by 0...",
+                "Initialising Skynet...",
+                "[REDACTED]",
+                "Downloading more RAM...",
+                "Ordering 1s and 0s...",
+                "Navigating neural network...",
+                "Importing machine learning...",
+                "Issuing Alice and Bob one-time pads...",
+                "Mining bitcoin cash...",
+                "Generating key material by trying to escape vim...",
+                "for i in range(additional): Pylon()",
+                "(creating unresolved tension...",
+                "Symlinking emacs and vim to ed...",
+                "Training branch predictor...",
+                "Timing cache hits...",
+                "Speculatively executing recipes...",
+                "Adding LLM hallucinations...",
+                "Decompressing malware..."
+            ];
+
+            // Shuffle array using Durstenfeld algorithm
+            for (let i = loadingMsgs.length - 1; i > 0; --i) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = loadingMsgs[i];
+                loadingMsgs[i] = loadingMsgs[j];
+                loadingMsgs[j] = temp;
+            }
+
+            // Show next loading message and move it to the end of the array
+            function changeLoadingMsg() {
+                var msg = loadingMsgs.shift();
+                loadingMsgs.push(msg);
+                try {
+                    var el = document.getElementById("preloader-msg");
+                    if (!el.classList.contains("loading"))
+                        el.classList.add("loading"); // Causes CSS transition on first message
+                    el.innerHTML = msg;
+                } catch (err) {
+                    // This error was likely caused by the DOM not being ready yet,
+                    // so we wait another second and then try again.
+                    setTimeout(changeLoadingMsg, 1000);
+                }
+            }
+
+            changeLoadingMsg();
+            window.loadingMsgsInt = setInterval(changeLoadingMsg, (Math.random() * 2000) + 1500);
+
+            // If any errors are thrown during loading, handle them here
+            function loadingErrorHandler(e) {
+                function escapeHtml(str) {
+                    var HTML_CHARS = {
+                        "&": "&amp;",
+                        "<": "&lt;",
+                        ">": "&gt;",
+                        '"': "&quot;",
+                        "'": "&#x27;", // &apos; not recommended because it's not in the HTML spec
+                        "/": "&#x2F;", // forward slash is included as it helps end an HTML entity
+                        "`": "&#x60;"
+                    };
+
+                    return str.replace(/[&<>"'/`]/g, function (match) {
+                        return HTML_CHARS[match];
+                    });
+                }
+
+                var msg = e.message +
+                    (e.filename ? "\nFilename: " + e.filename : "") +
+                    (e.lineno ? "\nLine: " + e.lineno : "") +
+                    (e.colno ? "\nColumn: " + e.colno : "") +
+                    (e.error ? "\nError: " + e.error : "") +
+                    "\nUser-Agent: " + navigator.userAgent +
+                    "\nFlux version: <%= htmlWebpackPlugin.options.version %>";
+
+                clearInterval(window.loadingMsgsInt);
+                document.getElementById("preloader").remove();
+                document.getElementById("preloader-msg").remove();
+                document.getElementById("preloader-error").innerHTML =
+                    "Flux encountered an error while loading.<br><br>" +
+                    "The following browser versions are supported:" +
+                    "<ul><li>Google Chrome 50+</li><li>Mozilla Firefox 38+</li></ul>" +
+                    "Your user agent is:<br>" + escapeHtml(navigator.userAgent) + "<br><br>" +
+                    "If your browser is supported, please <a href='https://github.com/gchq/CyberChef/issues/new/choose'>" +
+                    "raise an issue</a> including the following details:<br><br>" +
+                    "<pre>" + escapeHtml(msg) + "</pre>";
+            };
+            window.addEventListener("error", loadingErrorHandler);
+        </script>
+    </head>
+    <body>
+        <!-- Preloader overlay -->
+        <div id="loader-wrapper">
+            <div id="preloader" class="loader"></div>
+            <div id="preloader-msg" class="loading-msg"></div>
+            <div id="preloader-error" class="loading-error"></div>
+        </div>
+        <!-- End preloader overlay -->
+
+        <!-- Onboarding Landing Experience -->
+        <div id="flux-landing-overlay">
+            <div class="flux-landing-card">
+                <div class="flux-landing-logo-container">
+                    <img src="<%- require('../static/images/logo_i.jpg') %>" alt="Flux Logo" class="flux-landing-logo">
+                </div>
+                <h1 class="flux-landing-title">FLUX</h1>
+                <p class="flux-landing-tagline">Modern Data Transformation Workbench</p>
+                <div class="flux-landing-features">
+                    <div class="flux-landing-feature">
+                        <i class="material-icons">security</i>
+                        <span>100% Client-Side & Private</span>
+                    </div>
+                    <div class="flux-landing-feature">
+                        <i class="material-icons">offline_bolt</i>
+                        <span>Hundreds of Operators</span>
+                    </div>
+                    <div class="flux-landing-feature">
+                        <i class="material-icons">build</i>
+                        <span>IxEdge Forge Distribution</span>
+                    </div>
+                </div>
+                <button id="flux-enter-btn" class="flux-landing-btn">
+                    <span>Enter Workbench</span>
+                    <i class="material-icons">arrow_forward</i>
+                </button>
+            </div>
+        </div>
+        <button type="button" aria-label="Edit Favourites" class="btn btn-warning bmd-btn-icon" id="edit-favourites" data-toggle="tooltip" title="Edit favourites">
+            <i class="material-icons" aria-hidden="true">star</i>
+        </button>
+        <div tabindex="0" id="content-wrapper">
+            <header id="ixa-header">
+                <div class="ixa-header-left">
+                    <a href="https://ixedgeforge.in" target="_blank" class="ixa-brand-link" title="IxEdge Forge Corporate Website">
+                        <img src="<%- require('../static/images/logo_i.jpg') %>" alt="IxEdge Forge Logo" class="ixa-logo">
+                        <span class="ixa-company-name">IxEdge Forge</span>
+                    </a>
+                    <span class="ixa-brand-separator">|</span>
+                    <a href="https://flux.ixedgeforge.in" class="ixa-product-badge" title="Flux Home">
+                        <span class="ixa-product-badge-text">Flux</span>
+                    </a>
+                </div>
+                <div class="ixa-header-center">
+                    <div class="ixa-search-container">
+                        <i class="material-icons search-icon">search</i>
+                        <input id="search" type="search" placeholder="Search operations (e.g. Base64, Hex, AES)..." autocomplete="off" tabindex="0" data-help-title="Searching for operations" data-help="Use the search box to find useful operations. Both operation names and descriptions are queried using a fuzzy matching algorithm.">
+                    </div>
+                </div>
+                <div class="ixa-header-right">
+                    <span id="notice" style="display: none;"></span>
+                    <button class="ixa-nav-btn" id="options" title="Settings" data-help-title="Options and Settings" data-help="Configurable options to change how Flux behaves.">
+                        <i class="material-icons">settings</i>
+                        <span>Settings</span>
+                    </button>
+                    <button class="ixa-nav-btn" id="support" title="About & Privacy" data-toggle="modal" data-target="#support-modal" data-help-title="About & Privacy" data-help="This pane provides information about the Flux web app.">
+                        <i class="material-icons">help_outline</i>
+                        <span>Help</span>
+                    </button>
+                </div>
+            </header>
+            <div id="workspace-wrapper">
+                <div id="operations" class="split split-horizontal no-select">
+                    <div class="title no-select" data-help-title="Operations list" data-help="The Operations list contains all the operations in Flux arranged into categories.">
+                        Operations
+                        <span class="op-count"></span>
+                    </div>
+                    <ul id="search-results" class="op-list"></ul>
+                    <div id="categories" class="panel-group no-select"></div>
+                </div>
+
+                <div id="recipe" class="split split-horizontal no-select" data-help-title="Recipe pane" data-help="<p>The Recipe pane is where your chosen Operations are configured. If you are a programmer, think of these as functions. If you are not a programmer, these are like steps in a cake recipe. The Input data will be processed based on the Operations in your Recipe.</p><ul><li>To reorder, simply drag and drop the Operations into the order your require</li><li>To remove an operation, either double click it, or drag it outside of the Recipe pane</li></ul><p>The arguments (or 'Ingredients' in Flux terminology) can be configured to change how an Operation processes the data.</p>">
+                    <div class="title no-select">
+                        Recipe
+                        <span class="pane-controls hide-on-maximised-output">
+                            <button type="button" aria-label="Hide arguments" class="btn btn-primary bmd-btn-icon" id="hide-icon" data-toggle="tooltip" title="Hide arguments" hide-args="false" data-help-title="Hiding every Operation's argument view in a Recipe" data-help="Clicking 'Hide arguments' will hide all the argument views for every Operation in the Recipe, to save space when you have too many Operation in your Recipe">
+                                <i class="material-icons">keyboard_arrow_up</i>
+                            </button>
+                            <button type="button" aria-label="Save recipe" class="btn btn-primary bmd-btn-icon" id="save" data-toggle="tooltip" title="Save recipe" data-help-title="Saving a recipe" data-help="<p>Recipes can be represented in a few different formats and saved for use at a later date. You can either copy the Recipe configuration and save it somewhere offline for later use, or use your browser's local storage.</p><ul><li><b>Deep link:</b> The easiest way to share a Flux Recipe is to copy the deep link, either from the address bar (which is updated as the Recipe or Input changes), or from the 'Save recipe' pane. When you visit this link, the Recipe and Input will be populated from where you left off.</li><li><b>Chef format:</b> This custom format is designed to be compact and easily readable. It is the format used in Flux's URL, so it largely uses characters that do not have to be escaped in URL encoding, making it a little easier to understand what a Flux URL contains.</li><li><b>Clean JSON:</b> This JSON format uses whitespace and indentation in a way that makes the Recipe easy to read.</li><li><b>Compact JSON:</b> This is the most compact way that the Recipe can be represented in JSON.</li><li><b>Local storage:</b> Alternatively, you can enter a name into the 'Recipe name' field and save to your browser's local storage. The Recipe will then be available to load from the 'Load Recipe' pane as long as you are using the same browser profile. Be aware that if your browser profile is cleaned, you may lose this data.</li></ul>">
+                                <i class="material-icons" aria-hidden="true">save</i>
+                            </button>
+                            <button type="button" aria-label="Load recipe" class="btn btn-primary bmd-btn-icon" id="load" data-toggle="tooltip" title="Load recipe" data-help-title="Loading a recipe" data-help="<p>Saved recipes can be loaded using one of the following methods:</p><ul><li>If you have a Flux deep link, simply visit that link and the Recipe and Input will be populated automatically.</li><li>If you have a Recipe string in any of the accepted formats, paste it into the 'Load recipe' pane textbox and click 'Load'.</li><li>If you have saved a Recipe to your browser's local storage, it should be available in the dropdown menu in the 'Load recipe' pane. If it is not there, you may not be using the same browser profile, or your profile may have been cleared.</li></ul>">
+                                <i class="material-icons" aria-hidden="true">folder</i>
+                            </button>
+                            <button type="button" aria-label="Clear recipe" class="btn btn-primary bmd-btn-icon" id="clr-recipe" data-toggle="tooltip" title="Clear recipe" data-help-title="Clearing a recipe" data-help="Clicking the 'Clear recipe' button will remove all operations from the Recipe. It will not clear the Input, but it will trigger a Bake if Auto-bake is turned on, which will change the value of the Output.">
+                                <i class="material-icons" aria-hidden="true">delete</i>
+                            </button>
+                        </span>
+                    </div>
+                    <ul id="rec-list" class="list-area no-select"></ul>
+
+                    <div id="controls" class="no-select hide-on-maximised-output">
+                        <div id="controls-content">
+                            <button type="button" class="mx-2 btn btn-lg btn-secondary" id="step" data-toggle="tooltip" title="Step through the recipe" data-help-title="Stepping through the Recipe" data-help="<p>The Step button allows you to execute one operation at a time, rather than running the whole Recipe from beginning to end.</p><p>Step allows you to inspect the data at each stage of the Recipe and understand what is being passed to the next operation.</p>">
+                                Step
+                            </button>
+
+                            <button type="button" class="mx-2 btn btn-lg btn-success btn-raised btn-block" id="bake" data-help-title="Baking" data-help="<p>Baking causes Flux to run the Recipe against your data. This involves three steps:</p><ol><li>The data in the Input is encoded into bytes using the character encoding selected in the Input status bar.</li><li>The data is run through each of the operations in the Recipe in turn with the output of one operation being fed into the next operation as its input.</li><li>The outcome of the final operation in the Recipe is decoded into Output text using the character encoding selected in the Output status bar.</li></ol><p>If there are multiple Inputs, the Bake button causes every Input to be baked simultaneously.</p>">
+                                <img aria-hidden="true" src="<%- require('../static/images/cook_male-32x32.png') %>" alt="Chef Icon"/>
+                                <span>Bake!</span>
+                            </button>
+
+                            <div class="form-group" style="display: contents;">
+                                <div class="mx-1 checkbox" data-help-title="Auto-bake" data-help="<p>When Auto-bake is turned on, Flux will bake the Input using the Recipe whenever anything in the Input or Recipe changes.</p>This includes:<ul><li>Adding or removing operations</li><li>Modifying operation arguments</li><li>Editing the Input</li><li>Changing the Input character encoding</li></ul><p>If there are multiple inputs, only the currently active tab will be baked when Auto-bake triggers. You can bake all inputs manually using the Bake button.</p>">
+                                    <label id="auto-bake-label">
+                                        <input type="checkbox" checked="checked" id="auto-bake">
+                                        <br>Auto Bake
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split split-horizontal" id="IO">
+                    <div id="input" class="split no-select" data-help-title="Input pane" data-help="<p>Input data can be entered by typing it in, pasting it in, dragging it in, or using the 'Load file' or 'Load folder' buttons.</p><p>Flux does its best to represent data as accurately as possible to ensure you know exactly what you are working with. Non-printable characters are represented using control character pictures, for example a null byte (0x00) is displayed like this: <span title='Control character null' aria-label='Control character null' class='cm-specialChar'>␀</span>.</p>">
+                        <div class="title no-select">
+                            <label for="input-text">Input</label>
+                            <span class="pane-controls">
+                                <div class="io-info" id="input-files-info"></div>
+                                <button type="button" aria-label="Add new input tab" class="btn btn-primary bmd-btn-icon" id="btn-new-tab" data-toggle="tooltip" title="Add a new input tab" data-help-title="Tabs" data-help="<p>New tabs can be created to support multiple Inputs. These tabs have their own associated character encodings and EOL separators, as defined in their status bars.</p><p>The deep link in the URL bar only contains information about the currently active tab.</p>">
+                                    <i class="material-icons" aria-hidden="true">add</i>
+                                </button>
+                                <button type="button" aria-label="Open folder as input" class="btn btn-primary bmd-btn-icon" id="btn-open-folder" data-toggle="tooltip" title="Open folder as input" data-help-title="Opening a folder" data-help="<p>You can open a whole folder into Flux, which will result in each file being loaded into a separate Input tab.</p><p>Flux can handle lots of Input files, but be aware that performance may suffer, especially if the files are large in size.</p><p>Folders can also be loaded by dragging them over the Input pane and dropping them.</p>">
+                                    <i class="material-icons" aria-hidden="true">folder_open</i>
+                                    <input type="file" id="open-folder" style="display: none" multiple directory webkitdirectory>
+                                </button>
+                                <button type="button" aria-label="Open file as input" class="btn btn-primary bmd-btn-icon" id="btn-open-file" data-toggle="tooltip" title="Open file as input" data-help-title="Opening a file" data-help="<p>Files can be loaded into Flux individually or in groups, either using the 'Open file as input' button, or by dragging and dropping them over the Input pane.</p><p>Flux can handle reasonably large files (at least 500MB, depending on hardware), but performance may be impacted and some Operations will run very slowly over large Inputs.</p>">
+                                    <i class="material-icons" aria-hidden="true">input</i>
+                                    <input type="file" id="open-file" style="display: none" multiple>
+                                </button>
+                                <button type="button" aria-label="Clear input and output" class="btn btn-primary bmd-btn-icon" id="clr-io" data-toggle="tooltip" title="Clear input and output" data-help-title="Clearing the Input and Output" data-help="Clicking the 'Clear input and output' button will remove all Inputs and Outputs. It will not clear the Recipe.">
+                                    <i class="material-icons" aria-hidden="true">delete</i>
+                                </button>
+                                <button type="button" aria-label="Reset pane layout" class="btn btn-primary bmd-btn-icon" id="reset-layout" data-toggle="tooltip" title="Reset pane layout" data-help-title="Resetting the pane layout" data-help="Flux's panes can be resized to suit your area of focus. This button will reset the pane sizes to their default configuration.">
+                                    <i class="material-icons" aria-hidden="true">view_compact</i>
+                                </button>
+                            </span>
+                        </div>
+
+                        <div id="input-wrapper" class="no-select">
+                            <div id="input-tabs-wrapper" style="display: none;" class="no-select" data-help-proxy="#btn-new-tab">
+                                <span id="btn-previous-input-tab" class="input-tab-buttons">
+                                    &lt;
+                                </span>
+                                <span id="btn-input-tab-dropdown" class="input-tab-buttons" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    ···
+                                </span>
+                                <div class="dropdown-menu" aria-labelledby="btn-input-tab-dropdown">
+                                    <a id="btn-go-to-input-tab" class="dropdown-item">
+                                        Go to tab
+                                    </a>
+                                    <a id="btn-find-input-tab" class="dropdown-item">
+                                        Find tab
+                                    </a>
+                                    <a id="btn-close-all-tabs" class="dropdown-item">
+                                        Close all tabs
+                                    </a>
+                                </div>
+                                <span id="btn-next-input-tab" class="input-tab-buttons">
+                                    &gt;
+                                </span>
+                                <ul id="input-tabs">
+                                </ul>
+                            </div>
+                            <div id="input-text"></div>
+                            <div id="flux-typewriter-placeholder" class="flux-placeholder"></div>
+                        </div>
+                    </div>
+
+                    <div id="output" class="split" data-help-title="Output pane" data-help="<p>This pane displays the results of the Recipe after it has processed your Input.</p><p>Flux does its best to represent data as accurately as possible to ensure you know exactly what you are working with. Non-printable characters are represented using control character pictures, for example a null byte (0x00) is displayed like this: <span title='Control character null' aria-label='Control character null' class='cm-specialChar'>␀</span>.</p><p>When copying these characters from the Output, the original byte value will be copied into your clipboard, rather than the control character picture itself.</p>">
+                        <div class="title no-select">
+                            <label for="output-text">Output</label>
+                            <span class="pane-controls">
+                                <div class="io-info" id="bake-info"></div>
+                                <button type="button" class="btn btn-primary bmd-btn-icon" id="save-all-to-file" data-toggle="tooltip" title="Save all outputs to a zip file" style="display: none" data-help-title="Saving all outputs to a zip file" data-help="<p>When operating with multiple tabbed Inputs and Outputs, you can use this button to save off all the Outputs at once in a ZIP file.</p><p>Use the 'Bake' button to bake all Inputs at once.</p><p>You will be given the choice to specify the file extension for the Outputs, or you can let Flux attempt to detect the filetype of each one. If an Output's type is not clear, Flux will use the '.dat' extension.</p>">
+                                        <i class="material-icons">archive</i>
+                                    </button>
+                                <button type="button" aria-label="save" class="btn btn-primary bmd-btn-icon" id="save-to-file" data-toggle="tooltip" title="Save output to file" data-help-title="Saving output to a file" data-help="The currently active Output can be saved to a file. You will be asked to specify a filename. Flux will attempt to guess the correct file extension based on the data. If a file type cannot be detected, the extension defaults to '.dat' but can be changed manually.">
+                                    <i class="material-icons" aria-hidden="true">save</i>
+                                </button>
+                                <button type="button" aria-label="copy content" class="btn btn-primary bmd-btn-icon" id="copy-output" data-toggle="tooltip" title="Copy raw output to the clipboard" data-help-title="Copying raw output to the clipboard" data-help="<p>Data can be copied from the Output in the normal way by selecting text and copying it. This button provides a quick way of copying the entire output to the clipboard without having to select it. It directly copies the raw data rather than selecting text in the Output editor. Each method will have the same result, but the button may be more efficient for large Outputs as it does not require any DOM interaction.</p>">
+                                    <i class="material-icons" aria-hidden="true">content_copy</i>
+                                </button>
+                                <button type="button" aria-label="replace input with output" class="btn btn-primary bmd-btn-icon" id="switch" data-toggle="tooltip" title="Replace input with output" data-help-title="Replacing input with output" data-help="<p>This button moves the currently active Output data into the currently active Input tab, overwriting whatever data was already there.</p><p>The Input character encoding and EOL sequence will be changed to match the current Output values, so that the data is interpreted correctly.</p>">
+                                    <i class="material-icons" aria-hidden="true">open_in_browser</i>
+                                </button>
+                                <button type="button" aria-label="maximise output pane" class="btn btn-primary bmd-btn-icon" id="maximise-output" data-toggle="tooltip" title="Maximise output pane" data-help-title="Maximising the Output pane" data-help="This button allows you to view the Output pane at maximum size, hiding the Operations, Recipe and Input panes. You can restore the pane to its normal size by clicking the same button again.">
+                                    <i class="material-icons" aria-hidden="true">fullscreen</i>
+                                </button>
+                            </span>
+
+                            <button type="button" class="btn btn-primary bmd-btn-icon hidden" id="magic" data-toggle="tooltip" title="Magic!" data-html="true" data-help-title="Flux Magic!" data-help="<p>One of Flux's best features is its ability to automatically detect which Operations might make more sense of your data. The Magic button appears when Flux has a suggested Operation for you based on the data in the Output.</p><p>Clicking on the button will add the suggested Operation(s) to your Recipe.</p><p>This background Magic detection will inspect your Output up to three levels deep and attempt to unwrap it using a range of techniques. For more control, use the 'Magic' operation, which allows you to configure greater depth and filter based on various parameters.</p><p>Further information about Flux Magic can be found <a href='https://github.com/gchq/Flux/wiki/Automatic-detection-of-encoded-data-using-Flux-Magic'>here</a>.</p>">
+                                <svg width="22" height="22" viewBox="0 0 24 24">
+                                    <path d="M7.5,5.6L5,7L6.4,4.5L5,2L7.5,3.4L10,2L8.6,4.5L10,7L7.5,5.6M19.5,15.4L22,14L20.6,16.5L22,19L19.5,17.6L17,19L18.4,16.5L17,14L19.5,15.4M22,2L20.6,4.5L22,7L19.5,5.6L17,7L18.4,4.5L17,2L19.5,3.4L22,2M13.34,12.78L15.78,10.34L13.66,8.22L11.22,10.66L13.34,12.78M14.37,7.29L16.71,9.63C17.1,10 17.1,10.65 16.71,11.04L5.04,22.71C4.65,23.1 4,23.1 3.63,22.71L1.29,20.37C0.9,20 0.9,19.35 1.29,18.96L12.96,7.29C13.35,6.9 14,6.9 14.37,7.29Z" />
+                                </svg>
+                            </button>
+                            <span id="stale-indicator" class="hidden" data-toggle="tooltip" title="The output is stale. The input or recipe has changed since this output was generated. Bake again to get the new value." data-help-title="Staleness indicator" data-help="The staleness indicator is displayed when the Recipe or Input has changed but the Output has not yet been updated to reflect this. It is most commonly displayed when Auto-bake is turned off and indicates that you need to Bake in order to see an accurate Output.">
+                                <i class="material-icons">access_time</i>
+                            </span>
+                        </div>
+
+                        <div id="output-wrapper" class="no-select">
+                            <div id="output-tabs-wrapper" style="display: none" class="no-select">
+                                <span id="btn-previous-output-tab" class="output-tab-buttons">
+                                    &lt;
+                                </span>
+                                <span id="btn-output-tab-dropdown" class="output-tab-buttons" data-toggle="dropdown"  aria-haspopup="true" aria-expanded="false">
+                                    ···
+                                </span>
+                                <div class="dropdown-menu" aria-labelledby="btn-input-tab-dropdown">
+                                    <a id="btn-go-to-output-tab" class="dropdown-item">
+                                        Go to tab
+                                    </a>
+                                    <a id="btn-find-output-tab" class="dropdown-item">
+                                        Find tab
+                                    </a>
+                                </div>
+                                <span id="btn-next-output-tab" class="output-tab-buttons">
+                                    &gt;
+                                </span>
+                                <ul id="output-tabs">
+                                </ul>
+                            </div>
+                            <div id="output-text"></div>
+                            <div id="output-loader">
+                                <div id="output-loader-animation">
+                                    <object id="bombe" data="<%- require('../static/images/bombe.svg') %>" width="100%" height="100%" data-help-title="Loading animation" data-help="This loading animation shows an accurate representation of how rotors moved on The Bombe, an electro-mechanical device built at Bletchley Park in 1939 by Alan Turing with refinements by Gordon Welchman in 1940. The Bombe was used by the Government Code and Cipher School (the precursor to GCHQ) to discover daily settings of Enigma machines used by the German military in World War 2.<br><br>More information can be found on <a href='https://wikipedia.org/wiki/Bombe'>Wikipedia</a>."></object>
+                                </div>
+                                <div class="loading-msg"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Premium Footer -->
+            <footer id="ixa-footer">
+                <div class="ixa-footer-left">
+                    <span>&copy; 2026 IxEdge Forge. All rights reserved.</span>
+                </div>
+                <div class="ixa-footer-center">
+                    <a href="https://wa.me/918818995788" target="_blank" class="ixa-social-link" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.17 8.17 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24m-3.4 4.88c-.19 0-.42.07-.63.3-.22.23-.83.82-.83 2s.86 2.33.98 2.49c.12.17 1.69 2.58 4.1 3.63.58.25 1.02.4 1.37.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.17-.47-.29-.25-.12-1.49-.74-1.72-.82-.23-.08-.4-.12-.57.13-.17.25-.66.82-.81.99-.15.17-.3.19-.55.07-1.11-.5-1.95-1.08-2.69-2.35-.19-.34-.04-.53.11-.69.14-.14.3-.35.45-.53.15-.17.2-.29.3-.49.1-.2.05-.37-.02-.49-.07-.12-.57-1.37-.78-1.87-.2-.51-.43-.41-.59-.42-.15 0-.33-.01-.52-.01z"/></svg>
+                    </a>
+                    <a href="https://instagram.com/ixedge_forge" target="_blank" class="ixa-social-link" title="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/ixedgeforge" target="_blank" class="ixa-social-link" title="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                    <a href="https://x.com/ixedgeforge" target="_blank" class="ixa-social-link" title="X (Twitter)">
+                        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                </div>
+                <div class="ixa-footer-right">
+                    <span>flux.ixedgeforge.in</span>
+                </div>
+            </footer>
+        </div>
+
+        <div class="modal fade" id="save-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" data-help-proxy="#save">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Save recipe</h5>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <ul class="nav nav-tabs" role="tablist">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="#chef-format" role="tab" data-toggle="tab">Chef format</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#clean-json" role="tab" data-toggle="tab">Clean JSON</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#compact-json" role="tab" data-toggle="tab">Compact JSON</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="save-texts">
+                                <div role="tabpanel" class="tab-pane active" id="chef-format">
+                                    <textarea class="form-control" id="save-text-chef" rows="5"></textarea>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="clean-json">
+                                    <textarea class="form-control" id="save-text-clean" rows="5"></textarea>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="compact-json">
+                                    <textarea class="form-control" id="save-text-compact" rows="5"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="save-name" class="bmd-label-floating">Recipe name</label>
+                            <input type="text" class="form-control" id="save-name">
+                            <span class="bmd-help">Save your recipe to local storage using this name, or copy it to load later</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer" id="save-footer">
+                        <button type="button" class="btn btn-primary" id="save-button" data-dismiss="modal">Save</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Done</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group" id="save-link-group">
+                            <h6 style="display: inline">Deep link</h6>
+                            <div class="save-link-options">
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" id="save-link-recipe-checkbox" checked> Include recipe
+                                </label>
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" id="save-link-input-checkbox" checked> Include input
+                                </label>
+                            </div>
+                            <br><br>
+                            <a id="save-link" style="word-wrap: break-word;"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="load-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" data-help-proxy="#load">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Load recipe</h5>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="load-name" class="bmd-label-floating">Recipe name</label>
+                            <select class="form-control" id="load-name"></select>
+                            <span class="bmd-help">Load your recipe from local storage by selecting its name from the drop-down</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="load-text" class="bmd-label-floating">Recipe</label>
+                            <textarea class="form-control" id="load-text" rows="5"></textarea>
+                            <span class="bmd-help">Load your recipe by pasting it into this box</span>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" id="load-button" data-dismiss="modal">Load</button>
+                        <button type="button" class="btn btn-danger" id="load-delete-button">Delete</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="options-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" data-help-proxy="#options">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Options</h5>
+                    </div>
+                    <div class="modal-body" id="options-body">
+                        <p style="font-weight: bold">Please note that these options will persist between sessions.</p>
+
+                        <div class="form-group option-item">
+                            <label for="theme" class="bmd-label-floating"> Theme (only supported in modern browsers)</label>
+                            <select class="form-control" option="theme" id="theme">
+                                <option value="classic">Classic</option>
+                                <option value="dark">Dark</option>
+                                <option value="geocities">GeoCities</option>
+                                <option value="solarizedDark">Solarized Dark</option>
+                                <option value="solarizedLight">Solarized Light</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group option-item">
+                            <label for="logLevel" class="bmd-label-floating">Console logging level</label>
+                            <select class="form-control" option="logLevel" id="logLevel">
+                                <option value="silent">Silent</option>
+                                <option value="error">Error</option>
+                                <option value="warn">Warn</option>
+                                <option value="info">Info</option>
+                                <option value="debug">Debug</option>
+                                <option value="trace">Trace</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="updateUrl">
+                                <input type="checkbox" option="updateUrl" id="updateUrl" checked>
+                                Update the URL when the input or recipe changes
+                            </label>
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="showHighlighter">
+                                <input type="checkbox" option="showHighlighter" id="showHighlighter" checked>
+                                Highlight selected bytes in output and input (when possible)
+                            </label>
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="wordWrap">
+                                <input type="checkbox" option="wordWrap" id="wordWrap" checked>
+                                Word wrap the input and output
+                            </label>
+                        </div>
+
+                        <div class="checkbox option-item mb-0">
+                            <label for="showErrors">
+                                <input type="checkbox" option="showErrors" id="showErrors" checked>
+                                Show errors from operations (recommended)
+                            </label>
+                        </div>
+
+                        <div class="form-group option-item">
+                            <label for="errorTimeout" class="bmd-label-floating">Operation error timeout in ms (0 for never)</label>
+                            <input type="number" class="form-control" option="errorTimeout" id="errorTimeout">
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="useMetaKey">
+                                <input type="checkbox" option="useMetaKey" id="useMetaKey">
+                                Use meta key for keybindings (Windows ⊞/Command ⌘)
+                            </label>
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="autoMagic">
+                                <input type="checkbox" option="autoMagic" id="autoMagic">
+                                Attempt to detect encoded data automagically
+                            </label>
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="imagePreview">
+                                <input type="checkbox" option="imagePreview" id="imagePreview">
+                                Render a preview of the input if it's detected to be an image
+                            </label>
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="syncTabs">
+                                <input type="checkbox" option="syncTabs" id="syncTabs">
+                                Keep the current tab in sync between the input and output
+                            </label>
+                        </div>
+
+                        <div class="checkbox option-item">
+                            <label for="showCatCount">
+                                <input type="checkbox" option="showCatCount" id="showCatCount">
+                                Show the number of operations in each category
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="reset-options">Reset options to default</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="favourites-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" data-help-proxy="a[data-target='#catFavourites']">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Favourites</h5>
+                    </div>
+                    <div class="modal-body" id="favourites-body">
+                        <ul>
+                            <li><span style="font-weight: bold">To add:</span> drag the operation over the favourites category and drop it</li>
+                            <li><span style="font-weight: bold">To reorder:</span> drag up and down in the list below</li>
+                            <li><span style="font-weight: bold">To remove:</span> hit the delete button or drag out of the list below</li>
+                        </ul>
+                        <br>
+                        <ul id="edit-favourites-list" class="op-list"></ul>
+                        <div class="option-item">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="reset-favourites">Reset favourites to default</button>
+                        <button type="button" class="btn btn-success" data-dismiss="modal" id="save-favourites">Save</button>
+                        <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+             <div class="modal fade" id="support-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" data-help-proxy="#support">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Flux - Modern Analyst Workbench</h5>
+                    </div>
+                    <div class="modal-body">
+                        <img aria-hidden="true" class="about-img-left" src="<%- require('../static/images/logo_i.jpg') %>" alt="Flux Logo" style="width: 128px; height: 128px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.1);" />
+                        <p class="subtext">
+                            Version <%= htmlWebpackPlugin.options.version %><br>
+                            Compile time: <%= htmlWebpackPlugin.options.compileTime %>
+                        </p>
+                        <p>&copy; IxEdge Forge 2026.</p>
+                        <p>Released under the Apache Licence, Version 2.0.</p>
+
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <a id="tab-1" class="nav-link active" href="#faqs" aria-controls="profile" role="tab" data-toggle="tab">
+                                    FAQs
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a id="tab-3" class="nav-link" href="#about" aria-controls="messages" role="tab" data-toggle="tab">
+                                    About
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a id="tab-privacy" class="nav-link" href="#privacy" aria-controls="privacy" role="tab" data-toggle="tab">
+                                    Privacy Policy
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a id="tab-legal" class="nav-link" href="#legal" aria-controls="legal" role="tab" data-toggle="tab">
+                                    Legal & Attribution
+                                </a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a id="tab-4" class="nav-link" href="#keybindings" aria-controls="messages" role="tab" data-toggle="tab">
+                                    Keybindings
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div role="tabpanel" class="tab-pane active" id="faqs" data-help-title="FAQ pane" data-help="The Frequently Asked Questions pane provides answers to some of the most common queries people have about Flux.">
+                                <br>
+                                <a class="btn btn-primary" data-toggle="collapse" data-target="#faq-contextual-help">
+                                    How does X feature work?
+                                </a>
+                                <div class="collapse" id="faq-contextual-help">
+                                    <p>Flux has a contextual help feature. Just hover your cursor over a feature that you want to learn more about and press <code>F1</code> on your keyboard to get some information about it. Give it a try by hovering over this text and pressing <code>F1</code> now!</p>
+                                </div>
+                                <br>
+
+                                <a class="btn btn-primary" data-toggle="collapse" data-target="#faq-examples">
+                                    What sort of things can I do with Flux?
+                                </a>
+                                <div class="collapse" id="faq-examples">
+                                    <p>There are <span class="num-ops">hundreds of</span> operations in Flux allowing you to carry out simple and complex tasks easily. Here are some examples:</p>
+                                    <ul>
+                                        <li><a href="#recipe=From_Base64('A-Za-z0-9%2B/%3D',true)&input=VTI4Z2JHOXVaeUJoYm1RZ2RHaGhibXR6SUdadmNpQmhiR3dnZEdobElHWnBjMmd1">Decode a Base64-encoded string</a></li>
+                                        <li><a href="#recipe=Translate_DateTime_Format('Standard%20date%20and%20time','DD/MM/YYYY%20HH:mm:ss','UTC','dddd%20Do%20MMMM%20YYYY%20HH:mm:ss%20Z%20z','Australia/Queensland')&input=MTUvMDYvMjAxNSAyMDo0NTowMA">Convert a date and time to a different time zone</a></li>
+                                        <li><a href="#recipe=Parse_IPv6_address()&input=MjAwMTowMDAwOjQxMzY6ZTM3ODo4MDAwOjYzYmY6M2ZmZjpmZGQy">Parse a Teredo IPv6 address</a></li>
+                                        <li><a href="#recipe=From_Hexdump()Gunzip()&input=MDAwMDAwMDAgIDFmIDhiIDA4IDAwIDEyIGJjIGYzIDU3IDAwIGZmIDBkIGM3IGMxIDA5IDAwIDIwICB8Li4uLi6881cu/y7HwS4uIHwKMDAwMDAwMTAgIDA4IDA1IGQwIDU1IGZlIDA0IDJkIGQzIDA0IDFmIGNhIDhjIDQ0IDIxIDViIGZmICB8Li7QVf4uLdMuLsouRCFb/3wKMDAwMDAwMjAgIDYwIGM3IGQ3IDAzIDE2IGJlIDQwIDFmIDc4IDRhIDNmIDA5IDg5IDBiIDlhIDdkICB8YMfXLi6%2BQC54Sj8uLi4ufXwKMDAwMDAwMzAgIDRlIGM4IDRlIDZkIDA1IDFlIDAxIDhiIDRjIDI0IDAwIDAwIDAwICAgICAgICAgICB8TshObS4uLi5MJC4uLnw">Convert data from a hexdump, then decompress</a></li>
+                                        <li><a href="#recipe=RC4(%7B'option':'UTF8','string':'secret'%7D,'Hex','Hex')Disassemble_x86('64','Full%20x86%20architecture',16,0,true,true)&input=MjFkZGQyNTQwMTYwZWU2NWZlMDc3NzEwM2YyYTM5ZmJlNWJjYjZhYTBhYWJkNDE0ZjkwYzZjYWY1MzEyNzU0YWY3NzRiNzZiM2JiY2QxOTNjYjNkZGZkYmM1YTI2NTMzYTY4NmI1OWI4ZmVkNGQzODBkNDc0NDIwMWFlYzIwNDA1MDcxMzhlMmZlMmIzOTUwNDQ2ZGIzMWQyYmM2MjliZTRk)zYyZWIwMDQzYzI5M2Q3YTVkMjk2MmMwMGZlNmRhMzAwNzJkOGM1YTZiNGZlN2Q4NTlhMDQwZWVhZjI5OTczMzYzMDJmNWEwZWMxOQ">Decrypt and disassemble shellcode</a></li>
+                                        <li><a href="#recipe=Fork('%5C%5Cn','%5C%5Cn',false)From_UNIX_Timestamp('Seconds%20(s)')&input=OTc4MzQ2ODAwCjEwMTI2NTEyMDAKMTA0NjY5NjQwMAoxMDgxMDg3MjAwCjExMTUzMDUyMDAKMTE0OTYwOTYwMA">Display multiple timestamps as full dates</a></li>
+                                        <li><a href="#recipe=Fork('%5C%5Cn','%5C%5Cn',false)Conditional_Jump('1',false,'base64',10)To_Hex('Space')Return()Label('base64')To_Base64('A-Za-z0-9%2B/%3D')&input=U29tZSBkYXRhIHdpdGggYSAxIGluIGl0ClNvbWUgZGF0YSB3aXRoIGEgMiBpbiBpdA">Carry out different operations on data of different types</a></li>
+                                        <li><a href="#recipe=Register('key%3D(%5B%5C%5Cda-f%5D*)',true,false)Find_/_Replace(%7B'option':'Regex','string':'.*data%3D(.*)'%7D,'$1',true,false,true)RC4(%7B'option':'Hex','string':'$R0'%7D,'Hex','Latin1')&input=aHR0cDovL21hbHdhcmV6LmJpei9iZWFjb24ucGhwP2tleT0wZTkzMmE1YyZkYXRhPThkYjdkNWViZTM4NjYzYTU0ZWNiYjMzNGUzZGIxMQ">Use parts of the input as arguments to operations</a></li>
+                                    </ul>
+                                </div>
+                                <br>
+
+                                <a class="btn btn-primary" data-toggle="collapse" data-target="#faq-load-files">
+                                    Can I load input directly from files?
+                                </a>
+                                <div class="collapse" id="faq-load-files">
+                                    <p>Yes! Just drag your file over the input box and drop it.</p>
+                                    <p>Flux can handle files up to around 2GB (depending on your browser), however some of the operations may take a very long time to run over this much data.</p>
+                                    <p>If the output is larger than a certain threshold (default <a href="#recipe=Multiply('Line%20feed')Convert_data_units('Bytes%20(B)','Mebibytes%20(MiB)')&input=MTAyNAoxMDI0">1MiB</a>), it will be presented to you as a file available for download. Slices of the file can be viewed in the output if you need to inspect them.</p>
+                                </div>
+                                <br>
+
+                                <a class="btn btn-primary" data-toggle="collapse" data-target="#faq-fork">
+                                    How do I run operation X over multiple inputs at once?
+                                </a>
+                                <div class="collapse" id="faq-fork">
+                                    <p>Maybe you have 10 timestamps that you want to parse or 16 encoded strings that all have the same key.</p>
+                                    <p>The 'Fork' operation (found in the 'Flow control' category) splits up the input line by line and runs all subsequent operations on each line separately. Each output is then displayed on a separate line.</p>
+                                    <p><a href="#recipe=Fork('%5C%5Cn','%5C%5Cn',false)From_UNIX_Timestamp('Seconds%20(s)')&input=OTc4MzQ2ODAwCjEwMTI2NTEyMDAKMTA0NjY5NjQwMAoxMDgxMDg3MjAwCjExMTUzMDUyMDAKMTE0OTYwOTYwMA">Click here</a> for an example.</p>
+                                </div>
+                                <br>
+
+                                <a class="btn btn-primary" data-toggle="collapse" data-target="#faq-magic">
+                                    How does the 'Magic' operation work?
+                                </a>
+                                <div class="collapse" id="faq-magic">
+                                    <p>The 'Magic' operation uses a number of methods to detect encoded data and the operations which can be used to make sense of it.</p>
+                                </div>
+                            </div>
+                            <div role="tabpanel" class="tab-pane" id="about" style="padding: 20px;">
+                                <h5><strong>What</strong></h5>
+                                <p>A simple, intuitive web app for analysing and decoding data without having to deal with complex tools or programming languages. Flux encourages both technical and non-technical people to explore data formats, encryption and compression.</p><br>
+
+                                <h5><strong>Why</strong></h5>
+                                <p>Digital data comes in all shapes, sizes and formats in the modern world – Flux helps to make sense of this data all on one easy-to-use platform.</p><br>
+
+                                <h5><strong>How</strong></h5>
+                                <p>The interface is designed with simplicity at its heart. Complex techniques are now as trivial as drag-and-drop. Simple functions can be combined to build up a "recipe", potentially resulting in complex analysis, which can be shared with other users and used with their input.</p>
+                                <p>For those comfortable writing code, Flux is a quick and efficient way to prototype solutions to a problem which can then be scripted once proven to work.</p><br>
+
+                                <h5><strong>Who</strong></h5>
+                                <p>It is expected that Flux will be useful for cybersecurity and antivirus companies. It should also appeal to the academic world and any individuals or companies involved in the analysis of digital data, be that software developers, analysts, mathematicians or casual puzzle solvers.</p><br>
+
+                                <h5><strong>Host</strong></h5>
+                                <p>This application is hosted and maintained by IxEdge Forge on <a href="https://flux.ixedgeforge.in" target="_blank">flux.ixedgeforge.in</a>.</p><br>
+
+                                <br>
+                                <p>There are <span class="num-ops">hundreds of</span> useful operations in Flux for anyone working on anything vaguely Internet-related, whether you just want to convert a timestamp to a different format, decompress gzipped data, create a SHA3 hash, or parse an X.509 certificate to find out who issued it.</p>
+                                <p>It’s the Swiss Army Knife for data processing.</p>
+                            </div>
+                            <div role="tabpanel" class="tab-pane" id="privacy" style="padding: 20px;">
+                                <h5><strong>Privacy Policy & Data Security</strong></h5>
+                                <p>Flux is a fully client-side application. It runs entirely inside your web browser. No data, inputs, or recipe configurations are sent to any remote server or third-party host.</p>
+                                <p>All cryptographic operations, encoding, decoding, compression, and analysis happen locally on your computer.</p>
+                                <br>
+                                <h5><strong>External Connections Notice</strong></h5>
+                                <p>Only three operations may establish outgoing connections under specific configurations:</p>
+                                <ul>
+                                    <li><strong>Show on map</strong>: Connects to OpenStreetMap/Wikimedia servers to fetch map tile assets.</li>
+                                    <li><strong>DNS over HTTPS</strong>: Makes standard HTTPS requests to Google or Cloudflare DNS resolvers to resolve names.</li>
+                                    <li><strong>HTTP request</strong>: Explicitly executes a request to the server specified in the operation's configuration.</li>
+                                </ul>
+                                <p>No other operations perform any network traffic.</p>
+                            </div>
+                            <div role="tabpanel" class="tab-pane" id="legal" style="padding: 20px;">
+                                <h5><strong>Apache 2.0 Compliance Notice</strong></h5>
+                                <p>This software is a custom, rebranded fork of CyberChef.</p>
+                                <p>Flux includes portions of the open-source software <strong>CyberChef</strong>, which is copyrighted by Crown Copyright (GCHQ) 2016-2026 and licensed under the Apache License, Version 2.0.</p>
+                                <p>You may obtain a copy of the License at <a href="http://www.apache.org/licenses/LICENSE-2.0" target="_blank">http://www.apache.org/licenses/LICENSE-2.0</a>.</p>
+                                <br>
+                                <h5><strong>Attributions</strong></h5>
+                                <p>We gratefully acknowledge the original developers of CyberChef for their outstanding work in creating the core data transformation engine. This project operates as an independent distribution tailored for the IxEdge Forge workflow.</p>
+                            </div>
+                            <div role="tabpanel" class="tab-pane" id="keybindings" style="padding: 20px;">
+                                <table class="table table-condensed table-bordered table-hover" id="keybList"></table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="confirm-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirm-title"></h5>
+                    </div>
+                    <div class="modal-body" id="confirm-body"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-success" id="confirm-yes">
+                            Yes
+                        </button>
+                        <button type="button" class="btn btn-danger" id="confirm-no" data-dismiss="modal">
+                            No
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="input-tab-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Find Input Tab</h5>
+                    </div>
+                    <div class="modal-body" id="input-tab-body">
+                        <h6>Load Status</h6>
+                        <div id="input-find-options">
+                            <ul id="input-find-options-checkboxes">
+                                <li class="checkbox input-find-option">
+                                    <label for="input-show-pending">
+                                        <input type="checkbox" id="input-show-pending" checked="">
+                                        Pending
+                                    </label>
+                                </li>
+                                <li class="checkbox input-find-option">
+                                    <label for="input-show-loading">
+                                        <input type="checkbox" id="input-show-loading" checked="">
+                                        Loading
+                                    </label>
+                                </li>
+                                <li class="checkbox input-find-option">
+                                    <label for="input-show-loaded">
+                                        <input type="checkbox" id="input-show-loaded" checked="">
+                                        Loaded
+                                    </label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="form-group input-group">
+                            <div class="toggle-string">
+                                <label for="input-filter" class="bmd-label-floating toggle-string">Filter (regex)</label>
+                                <input type="text" class="form-control toggle-string" id="input-filter">
+                            </div>
+                            <div class="input-group-append">
+                                <button class="btn btn-secondary dropdown-toggle" id="input-filter-button" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">CONTENT</button>
+                                <div class="dropdown-menu toggle-dropdown">
+                                    <a class="dropdown-item" id="input-filter-content">Content</a>
+                                    <a class="dropdown-item" id="input-filter-filename">Filename</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group input-find-option" id="input-num-results-container">
+                            <label for="input-num-results" class="bmd-label-floating">Number of results</label>
+                            <input type="number" class="form-control" id="input-num-results" value="20" min="1">
+                        </div>
+                        <div style="clear:both"></div>
+                        <h6>Results</h6>
+                        <ul id="input-search-results"></ul>
+                    </div>
+                    <div class="modal-footer">
+                            <button type="button" class="btn btn-primary" id="input-filter-refresh">Refresh</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="output-tab-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Find Output Tab</h5>
+                    </div>
+                    <div class="modal-body" id="output-tab-body">
+                        <h6>Bake Status</h6>
+                        <div id="output-find-options">
+                            <ul id="output-find-options-checkboxes">
+                                <li class="checkbox output-find-option">
+                                    <label for="output-show-pending">
+                                        <input type="checkbox" id="output-show-pending" checked="">
+                                        Pending
+                                    </label>
+                                </li>
+                                <li class="checkbox output-find-option">
+                                    <label for="output-show-baking">
+                                        <input type="checkbox" id="output-show-baking" checked="">
+                                        Baking
+                                    </label>
+                                </li>
+                                <li class="checkbox output-find-option">
+                                    <label for="output-show-baked">
+                                        <input type="checkbox" id="output-show-baked" checked="">
+                                        Baked
+                                    </label>
+                                </li>
+                                <li class="checkbox output-find-option">
+                                    <label for="output-show-stale">
+                                        <input type="checkbox" id="output-show-stale" checked="">
+                                        Stale
+                                    </label>
+                                </li>
+                                <li class="checkbox output-find-option">
+                                    <label for="output-show-errored">
+                                        <input type="checkbox" id="output-show-errored" checked="">
+                                        Errored
+                                    </label>
+                                </li>
+                            </ul>
+                            <div class="form-group output-find-option">
+                                <label for="output-content-filter" class="bmd-label-floating">Content filter (regex)</label>
+                                <input type="text" class="form-control" id="output-content-filter">
+                            </div>
+                            <div class="form-group output-find-option" id="output-num-results-container">
+                                <label for="output-num-results" class="bmd-label-floating">Number of results</label>
+                                <input type="number" class="form-control" id="output-num-results" value="20">
+                            </div>
+                        </div>
+                        <br>
+                        <h6>Results</h6>
+                        <ul id="output-search-results"></ul>
+                    </div>
+                    <div class="modal-footer">
+                            <button type="button" class="btn btn-primary" id="output-filter-refresh">Refresh</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="download-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content" data-help-proxy="a[data-target='#download-modal']">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Download Flux</h5>
+                    </div>
+                    <div class="modal-body">
+                        <p>
+                            Flux runs entirely within your browser with no server-side component, meaning that your Input data and Recipe configuration are not sent anywhere, whether you use the live version of Flux or a downloaded, standalone version (assuming it is unmodified).
+                        </p>
+                        <p>
+                            There are three operations that make calls to external services, those being the 'Show on map' operation which downloads map tiles from wikimedia.org, the 'DNS over HTTPS' operation which resolves DNS requests using either Google or Cloudflare services, and the 'HTTP request' operation that calls out to the configured URL you enter. You can confirm what network requests are made using your browser's developer console (F12) and viewing the Network tab.
+                        </p>
+                        <p>
+                            If you would like to download your own standalone copy of Flux to run in a segregated network or where there is limited or no Internet connectivity, you can get a ZIP file containing the whole web app below. This can be run locally or hosted on a web server with no configuration required.
+                        </p>
+                        <p>
+                            Be aware that the standalone version will never update itself, meaning it will not receive bug fixes or new features until you re-download newer versions manually.
+                        </p>
+
+                        <h6>Flux <%= htmlWebpackPlugin.options.version %></h6>
+                        <ul>
+                            <li>Build time: <%= htmlWebpackPlugin.options.compileTime %></li>
+                            <li>&copy; IxEdge Forge 2026</li>
+                            <li>Released under the Apache Licence, Version 2.0</li>
+                            <li>SHA256 hash: DOWNLOAD_HASH_PLACEHOLDER</li>
+                        </ul>
+                        <a href="<%= htmlWebpackPlugin.options.downloadZipFilename %>" download class="btn btn-outline-primary">Download ZIP file</a>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Help modal should be last to ensure it has the highest z-index -->
+        <div class="modal fade" id="help-modal" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">
+                            <i class="material-icons modal-icon">info_outline</i>
+                            <span id="help-title"></span>
+                        </h5>
+                    </div>
+                    <div class="modal-body">
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" id="help-ok" data-dismiss="modal">Ok</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onboarding and Typewriter logic -->
+        <script type="application/javascript">
+            (function() {
+                // Onboarding screen overlay enter button trigger
+                const enterBtn = document.getElementById("flux-enter-btn");
+                const landingOverlay = document.getElementById("flux-landing-overlay");
+                if (enterBtn && landingOverlay) {
+                    enterBtn.addEventListener("click", function() {
+                        landingOverlay.classList.add("fade-out");
+                        setTimeout(function() {
+                            landingOverlay.remove();
+                        }, 500);
+                    });
+                }
+
+                // Typewriter Placeholder logic
+                const phrases = [
+                    "Decode Base64 payloads...",
+                    "Analyze JWT tokens...",
+                    "Transform encoded data...",
+                    "Extract hidden strings...",
+                    "Perform AES decryption...",
+                    "Parse X.509 certificates...",
+                    "Format raw JSON payloads..."
+                ];
+                let phraseIdx = 0;
+                let charIdx = 0;
+                let isDeleting = false;
+                let delay = 100;
+                const placeholderEl = document.getElementById("flux-typewriter-placeholder");
+
+                function tick() {
+                    const currentPhrase = phrases[phraseIdx];
+                    let text = "";
+
+                    if (isDeleting) {
+                        text = currentPhrase.substring(0, charIdx - 1);
+                        charIdx--;
+                        delay = 40;
+                    } else {
+                        text = currentPhrase.substring(0, charIdx + 1);
+                        charIdx++;
+                        delay = 100;
+                    }
+
+                    if (placeholderEl) {
+                        placeholderEl.innerHTML = text + '<span class="flux-placeholder-cursor"></span>';
+                    }
+
+                    if (!isDeleting && charIdx === currentPhrase.length) {
+                        isDeleting = true;
+                        delay = 1800; // Pause at the end of the phrase
+                    } else if (isDeleting && charIdx === 0) {
+                        isDeleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                        delay = 500; // Pause before starting next phrase
+                    }
+
+                    setTimeout(tick, delay);
+                }
+
+                if (placeholderEl) {
+                    tick();
+                }
+
+                function checkState() {
+                    const editorContentEl = document.querySelector("#input-text .cm-content");
+                    const placeholderDiv = document.getElementById("flux-typewriter-placeholder");
+                    if (!placeholderDiv) return;
+
+                    let hasText = false;
+                    if (editorContentEl) {
+                        const val = editorContentEl.innerText || "";
+                        if (val.replace(/[\u200b\n]/g, "").trim().length > 0) {
+                            hasText = true;
+                        }
+                    }
+
+                    const isFocused = document.activeElement && document.activeElement.closest("#input-text");
+
+                    if (hasText || isFocused) {
+                        placeholderDiv.style.display = "none";
+                    } else {
+                        placeholderDiv.style.display = "block";
+                    }
+                }
+
+                // Listen for user interactions
+                document.body.addEventListener("focusin", checkState);
+                document.body.addEventListener("focusout", checkState);
+                document.body.addEventListener("input", checkState);
+                document.body.addEventListener("keyup", checkState);
+                document.body.addEventListener("click", checkState);
+                
+                // Interval checks to handle async operations, clears, etc.
+                setInterval(checkState, 200);
+            })();
+        </script>
+
+    </body>
+</html>

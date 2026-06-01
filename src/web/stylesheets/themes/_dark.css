@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root.dark {
+    --primary-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --primary-font-colour: #e2e8f0; /* slightly brighter than original for high readability */
+    --primary-font-size: 14px;
+    --primary-line-height: 22px;
+
+    --fixed-width-font-family: "JetBrains Mono", "Fira Code", Monaco, Consolas, monospace;
+    --fixed-width-font-colour: #f8fafc;
+    --fixed-width-font-size: 13px;
+
+    --subtext-font-colour: #94a3b8;
+    --subtext-font-size: 13px;
+
+    --primary-background-colour: #0B1020; /* Obsidian Navy background */
+    --secondary-background-colour: #12192B; /* Panel card background */
+
+    --primary-border-colour: rgba(255, 255, 255, 0.06);
+    --secondary-border-colour: rgba(255, 255, 255, 0.04);
+
+    --title-colour: #f8fafc;
+    --title-weight: 600;
+    --title-background-colour: #1b233a;
+
+    --banner-font-colour: #e2e8f0;
+    --banner-bg-colour: #12192B;
+    --banner-url-colour: #00f0ff;
+
+    --category-list-font-colour: #00f0ff; /* Cyan accent */
+
+    --loader-background-colour: var(--secondary-border-colour);
+    --loader-outer-colour: #00f0ff;
+    --loader-middle-colour: #0072ff;
+    --loader-inner-colour: #3b82f6;
+
+    /* Operation colours */
+    --op-list-operation-font-colour: #cbd5e1;
+    --op-list-operation-bg-colour: #1b233a;
+    --op-list-operation-border-colour: rgba(255, 255, 255, 0.05);
+
+    --rec-list-operation-font-colour: #cbd5e1;
+    --rec-list-operation-bg-colour: #161f38;
+    --rec-list-operation-border-colour: rgba(255, 255, 255, 0.05);
+
+    --selected-operation-font-color: #ffffff;
+    --selected-operation-bg-colour: #1d2b4f;
+    --selected-operation-border-colour: #00f0ff;
+
+    --breakpoint-font-colour: #fff;
+    --breakpoint-bg-colour: #3b0764;
+    --breakpoint-border-colour: #a855f7;
+
+    --disabled-font-colour: #64748b;
+    --disabled-bg-colour: #0f172a;
+    --disabled-border-colour: rgba(255, 255, 255, 0.03);
+
+    --fc-operation-font-colour: #cbd5e1;
+    --fc-operation-bg-colour: #161f38;
+    --fc-operation-border-colour: rgba(255, 255, 255, 0.05);
+
+    --fc-breakpoint-operation-font-colour: #fff;
+    --fc-breakpoint-operation-bg-colour: #3b0764;
+    --fc-breakpoint-operation-border-colour: #a855f7;
+
+    /* Operation arguments */
+    --op-title-font-weight: 500;
+    --arg-font-colour: #e2e8f0;
+    --arg-background: #1b233a;
+    --arg-border-colour: rgba(255, 255, 255, 0.06);
+    --arg-disabled-background: #0f172a;
+    --arg-label-colour: #00f0ff;
+
+    /* Operation buttons */
+    --disable-icon-colour: #64748b;
+    --disable-icon-selected-colour: #ef4444;
+    --breakpoint-icon-colour: #64748b;
+    --breakpoint-icon-selected-colour: #a855f7;
+
+    /* Buttons */
+    --btn-default-font-colour: #cbd5e1;
+    --btn-default-bg-colour: #1b233a;
+    --btn-default-border-colour: rgba(255, 255, 255, 0.08);
+
+    --btn-default-hover-font-colour: #ffffff;
+    --btn-default-hover-bg-colour: #222f50;
+    --btn-default-hover-border-colour: #00f0ff;
+
+    --btn-success-font-colour: #ffffff;
+    --btn-success-bg-colour: #0052cc;
+    --btn-success-border-colour: #0066ff;
+
+    --btn-success-hover-font-colour: #ffffff;
+    --btn-success-hover-bg-colour: #0066ff;
+    --btn-success-hover-border-colour: #00f0ff;
+
+    /* Highlighter colours */
+    --hl1: #1e3a8a;
+    --hl2: #581c87;
+    --hl3: #7f1d1d;
+    --hl4: #3f6212;
+    --hl5: #115e59;
+
+    /* Scrollbar */
+    --scrollbar-track: #0B1020;
+    --scrollbar-thumb: #1e293b;
+    --scrollbar-hover: #334155;
+
+    /* Misc. */
+    --drop-file-border-colour: #00f0ff;
+    --table-border-colour: rgba(255, 255, 255, 0.08);
+    --popover-background: #12192B;
+    --popover-border-colour: rgba(255, 255, 255, 0.1);
+    --code-background: #1e293b;
+    --code-font-colour: #00f0ff;
+    --input-highlight-colour: #00f0ff;
+    --input-border-colour: rgba(255, 255, 255, 0.08);
+}
+
+/* Translucent Scrollbar Styling for elements in dark theme */
+.dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+    background: transparent;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
